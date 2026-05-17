@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Personal portfolio of Igbokwe Onyedikachukwu - Full Stack Developer"
+    />
+    <title>Musoshin TECH - Full Stack Developer</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-color: #1a73e8;
+        --secondary-color: #34a853;
+        --accent-color: #fbbc04;
+        --dark-bg: #0f1419;
+        --light-text: #f1f3f4;
+        --card-bg: #1e1e1e;
+        --border-color: #3c4043;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--light-text);
+        line-height: 1.6;
+        overflow-x: hidden;
+        background-image: url("images/background_pic.png");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        background-image: url("./images/background_pic.png");
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      /* ============= HEADER & NAVIGATION ============= */
+      header {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          var(--secondary-color) 100%
+        );
+        padding: 2rem 2rem;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(26, 115, 232, 0.3);
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      header p {
+        font-size: 1.2rem;
+        font-weight: 300;
+        opacity: 0.95;
+      }
+
+      nav {
+        background-color: rgba(30, 30, 30, 0.95);
+        padding: 1rem 2rem;
+        position: sticky;
+        top: 0;
+        border-bottom: 1px solid var(--border-color);
+        z-index: 999;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      nav a {
+        color: var(--light-text);
+        text-decoration: none;
+        font-weight: 500;
+        transition:
+          color 0.3s ease,
+          border-bottom 0.3s ease;
+        padding: 0.5rem 0;
+        border-bottom: 2px solid transparent;
+      }
+
+      nav a:hover {
+        color: var(--accent-color);
+        border-bottom: 2px solid var(--accent-color);
+      }
+      /* Header with side-by-side layout */
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .header-text {
+        flex: 1;
+      }
+
+      /* Profile Photo - circular frame */
+      .profile-photo {
+        width: 200px;
+        height: 200px;
+        flex-shrink: 0;
+      }
+
+      .profile-photo img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+      /* ============= MAIN CONTENT ============= */
+      main {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      section {
+        background-color: rgba(30, 30, 30, 0.85);
+        margin: 2rem 0;
+        padding: 2.5rem;
+        border-radius: 10px;
+        border-left: 4px solid var(--primary-color);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      section:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(26, 115, 232, 0.2);
+      }
+
+      section#about {
+        border-left-color: var(--primary-color);
+      }
+
+      section#skills {
+        border-left-color: var(--secondary-color);
+      }
+
+      section#projects {
+        border-left-color: var(--accent-color);
+      }
+
+      section#contact {
+        border-left-color: #ea4335;
+      }
+
+      h2 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      h2::before {
+        content: "▸";
+        font-size: 2.5rem;
+      }
+
+      h3 {
+        font-size: 1.3rem;
+        margin-top: 1.5rem;
+        margin-bottom: 0.8rem;
+        color: var(--primary-color);
+      }
+
+      /* ============= ABOUT SECTION ============= */
+      .about-content {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: #ccc;
+      }
+
+      .about-content p {
+        margin-bottom: 1rem;
+      }
+
+      /* ============= SKILLS SECTION ============= */
+      .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .skill-card {
+        background: linear-gradient(
+          135deg,
+          rgba(26, 115, 232, 0.1) 0%,
+          rgba(52, 168, 83, 0.1) 100%
+        );
+        padding: 1.5rem;
+        border-radius: 8px;
+        text-align: center;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+      }
+
+      .skill-card:hover {
+        background: linear-gradient(
+          135deg,
+          rgba(26, 115, 232, 0.2) 0%,
+          rgba(52, 168, 83, 0.2) 100%
+        );
+        transform: scale(1.05);
+        box-shadow: 0 6px 12px rgba(26, 115, 232, 0.2);
+      }
+
+      .skill-card strong {
+        color: var(--accent-color);
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      .skill-level {
+        font-size: 0.9rem;
+        color: #999;
+      }
+
+      /* ============= PROJECTS SECTION ============= */
+      .project-item {
+        background-color: rgba(255, 255, 255, 0.02);
+        padding: 1.5rem;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        margin-bottom: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .project-item:hover {
+        background-color: rgba(26, 115, 232, 0.05);
+        border-color: var(--primary-color);
+      }
+
+      .project-item h3 {
+        color: var(--secondary-color);
+        margin-top: 0;
+      }
+
+      .project-description {
+        color: #bbb;
+        margin: 1rem 0;
+      }
+
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .tag {
+        background-color: rgba(251, 188, 4, 0.1);
+        color: var(--accent-color);
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        border: 1px solid var(--accent-color);
+      }
+
+      /* ============= CONTACT SECTION ============= */
+      .contact-info {
+        margin-top: 1.5rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background-color: rgba(255, 255, 255, 0.02);
+        border-radius: 8px;
+        border-left: 3px solid var(--secondary-color);
+      }
+
+      .contact-label {
+        color: var(--secondary-color);
+        font-weight: 600;
+        min-width: 80px;
+      }
+
+      .contact-value {
+        color: var(--light-text);
+        word-break: break-all;
+      }
+
+      a {
+        color: var(--primary-color);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      a:hover {
+        color: var(--secondary-color);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .social-link {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: white;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .social-link:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(26, 115, 232, 0.4);
+      }
+
+      /* ============= FOOTER ============= */
+      footer {
+        background-color: var(--card-bg);
+        text-align: center;
+        padding: 2rem;
+        margin-top: 3rem;
+        border-top: 1px solid var(--border-color);
+        color: #999;
+      }
+
+      footer p {
+        margin-bottom: 0.5rem;
+      }
+
+      /* ============= RESPONSIVE DESIGN ============= */
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 1.8rem;
+        }
+
+        header p {
+          font-size: 1rem;
+        }
+
+        nav ul {
+          gap: 1rem;
+        }
+
+        main {
+          padding: 1rem;
+        }
+
+        section {
+          padding: 1.5rem;
+        }
+
+        h2 {
+          font-size: 1.5rem;
+        }
+
+        .skills-container {
+          grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        }
+
+        .social-links {
+          flex-direction: column;
+        }
+
+        .social-link {
+          width: 100%;
+          text-align: center;
+        }
+      }
+
+      /* ============= ANIMATIONS ============= */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      section {
+        animation: fadeIn 0.6s ease-out;
+      }
+
+      section:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      section:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      section:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      section:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <div class="header-text">
+          <h1>MUSOSHIN TECH PORTFOLIO(Jayce Jones)</h1>
+          <p>Full Stack Developer | Aspiring AI Technology Specialist</p>
+        </div>
+        <div class="profile-photo">
+          <img src="images/profile.jpg" alt="igbokwe onyedikachukwu" />
+        </div>
+      </div>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- About Section -->
+      <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+          <p>
+            Hello! I'm Igbokwe Onyedikachukwu, an aspiring web developer with a
+            passion for building engaging digital experiences. I'm a laid-back,
+            chill individual driven by the goal of bettering my family's life
+            while pursuing fulfilling and meaningful work in technology.
+          </p>
+          <p>
+            Currently, I'm mastering the fundamentals of web development with
+            semantic HTML and CSS, and I'm actively learning JavaScript to
+            enhance my capabilities. My vision extends into the AI and
+            technology field, where I aim to contribute innovative solutions and
+            make a real impact.
+          </p>
+          <p>
+            I believe in continuous learning, writing clean code, and building
+            applications that make a difference. This portfolio is my first
+            project, and it represents the beginning of an exciting journey in
+            software development.
+          </p>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills-container">
+          <div class="skill-card">
+            <strong>Semantic HTML</strong>
+            <span class="skill-level">Proficient</span>
+          </div>
+          <div class="skill-card">
+            <strong>CSS & Styling</strong>
+            <span class="skill-level">Proficient</span>
+          </div>
+          <div class="skill-card">
+            <strong>JavaScript</strong>
+            <span class="skill-level">Learning</span>
+          </div>
+          <div class="skill-card">
+            <strong>Responsive Design</strong>
+            <span class="skill-level">Developing</span>
+          </div>
+          <div class="skill-card">
+            <strong>Problem Solving</strong>
+            <span class="skill-level">Intermediate</span>
+          </div>
+          <div class="skill-card">
+            <strong>AI & ML</strong>
+            <span class="skill-level">Exploring</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects">
+        <h2>Projects</h2>
+        <article class="project-item">
+          <h3>Personal Portfolio Website</h3>
+          <p class="project-description">
+            My inaugural project! A fully responsive personal portfolio built
+            with semantic HTML5 and modern CSS3. This website showcases my
+            skills, background, and serves as a central hub for my professional
+            presence.
+          </p>
+          <p class="project-description">
+            <strong>Features:</strong> Semantic HTML structure, responsive grid
+            layout, smooth animations, dark theme with gradient accents, and
+            optimized UX.
+          </p>
+          <div class="project-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">Responsive</span>
+            <span class="tag">First Project</span>
+          </div>
+        </article>
+
+        <p style="text-align: center; color: #999; margin-top: 2rem">
+          🚀 More projects coming as I expand my skills in JavaScript and
+          full-stack development!
+        </p>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact">
+        <h2>Get In Touch</h2>
+        <p>
+          I'm always open to new opportunities, collaborations, and discussions
+          about technology and development. Feel free to reach out!
+        </p>
+
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-label">📧 Email:</span>
+            <div>
+              <div class="contact-value">
+                <a href="mailto:chrisonyedika625@gmail.com"
+                  >chrisonyedika625@gmail.com</a
+                >
+              </div>
+              <div class="contact-value">
+                <a href="mailto:christianjones255@outlook.com"
+                  >christianjones255@outlook.com</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Follow Me</h3>
+        <div class="social-links">
+          <a
+            href="https://twitter.com/chrisonyedika6"
+            class="social-link"
+            target="_blank"
+            >🐦 Twitter</a
+          >
+          <a
+            href="https://instagram.com/am_jayce"
+            class="social-link"
+            target="_blank"
+            >📷 Instagram</a
+          >
+          <a
+            href="https://linkedin.com/in/onyedikachukwu-igbokwe"
+            class="social-link"
+            target="_blank"
+            >💼 LinkedIn</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Igbokwe Onyedikachukwu. All rights reserved.</p>
+      <p>
+        Built with Semantic HTML & CSS | Passion for Technology & Innovation
+      </p>
+    </footer>
+  </body>
+</html>
